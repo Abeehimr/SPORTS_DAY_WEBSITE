@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Sports | Sports Day{% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+
+{% block content %}
+  <h2>Manage Sports</h2>
+  <p><a class="button" href="/admin/sports/add">Add New Sport</a></p>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Fee</th>
+        <th>Max Players</th>
+        <th>Active</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for sport in sports %}
+        <tr>
+          <td>{{ sport.name }}</td>
+          <td>{{ sport.fee }}</td>
+          <td>{{ sport.max_players }}</td>
+          <td>{{ 'Yes' if sport.is_active else 'No' }}</td>
+          <td>
+            <a class="button" href="/admin/sports/edit/{{ sport.id }}">Edit</a>
+            <form method="post" action="/admin/sports/delete/{{ sport.id }}" style="display:inline;">
+              <button class="button" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5" class="muted">No sports found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | Sports Day{% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+
+{% block content %}
+  <section class="hero card">
+    <h1>Sports Day Registration</h1>
+    <p class="muted">Register, pay, and track your sports in one place.</p>
+  </section>
+
+  <h2>Active Sports</h2>
+  <div class="grid">
+    {% for sport in sports %}
+      <div class="card">
+        <h3>{{ sport.name }}</h3>
+        <p class="muted">{{ sport.venue }} | {{ sport.event_date }}</p>
+        <p>Fee: {{ sport.fee }}</p>
+        <a class="button" href="/sports/{{ sport.id }}">View</a>
+      </div>
+    {% else %}
+      <div class="card">No active sports available.</div>
+    {% endfor %}
+  </div>
+{% endblock %}

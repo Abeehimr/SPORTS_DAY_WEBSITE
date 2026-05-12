@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Sports Day{% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+
+{% block content %}
+  <h2>Student Dashboard</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="small muted">Registered Sports</div>
+      <div>{{ stats.total_registered or 0 }}</div>
+    </div>
+    <div class="card">
+      <div class="small muted">Pending Payments</div>
+      <div>{{ stats.pending or 0 }}</div>
+    </div>
+    <div class="card">
+      <div class="small muted">Approved Payments</div>
+      <div>{{ stats.approved or 0 }}</div>
+    </div>
+  </div>
+
+  <h3>My Registrations</h3>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Sport</th>
+        <th>Fee</th>
+        <th>Status</th>
+        <th>Registered</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for reg in registrations %}
+        <tr>
+          <td>{{ reg.sport_name }}</td>
+          <td>{{ reg.fee }}</td>
+          <td><span class="badge {{ reg.payment_status }}">{{ reg.payment_status }}</span></td>
+          <td>{{ reg.registered_at }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4" class="muted">No registrations yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

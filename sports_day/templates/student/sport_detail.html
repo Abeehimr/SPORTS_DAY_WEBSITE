@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ sport.name }} | Sports Day{% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+
+{% block content %}
+  <h2>{{ sport.name }}</h2>
+  <div class="card">
+    <p class="muted">Venue: {{ sport.venue }}</p>
+    <p class="muted">Date: {{ sport.event_date }}</p>
+    <p>Fee: {{ sport.fee }}</p>
+    <p>{{ sport.description }}</p>
+    <h4>Rules</h4>
+    <p>{{ sport.rules }}</p>
+
+    {% if already_registered %}
+      <span class="badge">Already Registered</span>
+    {% else %}
+      <form method="post">
+        <button class="button" type="submit">Register Now</button>
+      </form>
+    {% endif %}
+  </div>
+{% endblock %}

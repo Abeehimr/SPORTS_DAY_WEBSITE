@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrations | Sports Day{% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+
+{% block content %}
+  <h2>Registrations</h2>
+  <form class="form" method="get">
+    <label>Status
+      <select class="select" name="payment_status">
+        <option value="">All</option>
+        <option value="pending">Pending</option>
+        <option value="approved">Approved</option>
+        <option value="rejected">Rejected</option>
+      </select>
+    </label>
+    <label>Sport
+      <select class="select" name="sport_id">
+        <option value="">All</option>
+        {% for sport in sports %}
+          <option value="{{ sport.id }}">{{ sport.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button class="button" type="submit">Filter</button>
+  </form>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Email</th>
+        <th>Sport</th>
+        <th>Fee</th>
+        <th>Txn ID</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for reg in registrations %}
+        <tr>
+          <td>{{ reg.student_name }}</td>
+          <td>{{ reg.email }}</td>
+          <td>{{ reg.sport_name }}</td>
+          <td>{{ reg.fee }}</td>
+          <td>{{ reg.payment_ref or '-' }}</td>
+          <td><span class="badge {{ reg.payment_status }}">{{ reg.payment_status }}</span></td>
+          <td>
+            <form method="post" action="/admin/payment/{{ reg.id }}" style="display:inline;">
+              <input type="hidden" name="status" value="approved">
+              <button class="button" type="submit">Approve</button>
+            </form>
+            <form method="post" action="/admin/payment/{{ reg.id }}" style="display:inline;">
+              <input type="hidden" name="status" value="rejected">
+              <button class="button" type="submit">Reject</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="7" class="muted">No registrations found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

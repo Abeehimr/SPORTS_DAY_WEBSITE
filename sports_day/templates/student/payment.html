@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment | Sports Day{% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+
+{% block content %}
+  <h2>Payment</h2>
+  <div class="card">
+    <p>Sport: {{ registration.sport_name }}</p>
+    <p>Fee: {{ registration.fee }}</p>
+    <img src="{{ url_for('static', filename='images/jazzcash_qr.png') }}" alt="JazzCash QR" width="220">
+    <form class="form" method="post">
+      <label>Transaction ID
+        <input class="input" type="text" name="payment_ref" required>
+      </label>
+      <button class="button" type="submit">Submit Payment</button>
+    </form>
+  </div>
+{% endblock %}

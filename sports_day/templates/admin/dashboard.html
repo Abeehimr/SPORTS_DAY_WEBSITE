@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard | Sports Day{% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+
+{% block content %}
+  <h2>Admin Dashboard</h2>
+  <div class="grid">
+    <div class="card"><div class="small muted">Students</div><div>{{ stats.total_students or 0 }}</div></div>
+    <div class="card"><div class="small muted">Sports</div><div>{{ stats.total_sports or 0 }}</div></div>
+    <div class="card"><div class="small muted">Registrations</div><div>{{ stats.total_registrations or 0 }}</div></div>
+    <div class="card"><div class="small muted">Pending</div><div>{{ stats.pending or 0 }}</div></div>
+    <div class="card"><div class="small muted">Revenue</div><div>{{ stats.revenue or 0 }}</div></div>
+  </div>
+
+  <h3>Recent Registrations</h3>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Sport</th>
+        <th>Status</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for reg in recent %}
+        <tr>
+          <td>{{ reg.student_name }}</td>
+          <td>{{ reg.sport_name }}</td>
+          <td><span class="badge {{ reg.payment_status }}">{{ reg.payment_status }}</span></td>
+          <td>{{ reg.registered_at }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4" class="muted">No activity yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

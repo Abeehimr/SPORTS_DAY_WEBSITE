@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Sport Form | Sports Day{% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+
+{% block content %}
+  <h2>{{ 'Edit Sport' if sport else 'Add Sport' }}</h2>
+  <form class="form" method="post">
+    <label>Name
+      <input class="input" type="text" name="name" value="{{ sport.name if sport else '' }}" required>
+    </label>
+    <label>Fee
+      <input class="input" type="number" name="fee" step="0.01" value="{{ sport.fee if sport else 0 }}" required>
+    </label>
+    <label>Max Players
+      <input class="input" type="number" name="max_players" value="{{ sport.max_players if sport else 20 }}" required>
+    </label>
+    <label>Venue
+      <input class="input" type="text" name="venue" value="{{ sport.venue if sport else '' }}">
+    </label>
+    <label>Event Date
+      <input class="input" type="text" name="event_date" value="{{ sport.event_date if sport else '' }}">
+    </label>
+    <label>Description
+      <textarea class="textarea" name="description" rows="4">{{ sport.description if sport else '' }}</textarea>
+    </label>
+    <label>Rules
+      <textarea class="textarea" name="rules" rows="4">{{ sport.rules if sport else '' }}</textarea>
+    </label>
+    <label>
+      <input type="checkbox" name="is_active" {% if sport and sport.is_active %}checked{% endif %}> Active
+    </label>
+    <button class="button" type="submit">Save</button>
+  </form>
+{% endblock %}

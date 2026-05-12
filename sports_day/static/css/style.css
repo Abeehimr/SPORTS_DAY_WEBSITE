@@ -1,0 +1,157 @@
+:root {
+  --bg: #0b0f0b;
+  --bg-2: #0f170f;
+  --fg: #d5f6d5;
+  --muted: #8fb58f;
+  --accent: #39ff88;
+  --warning: #f5b44b;
+  --danger: #ff6b6b;
+  --card: #101610;
+  --border: #1c2a1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at 20% 10%, #142014, var(--bg));
+  color: var(--fg);
+  font-family: "Courier New", Courier, monospace;
+  min-height: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  width: min(1100px, 92vw);
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+.navbar {
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 14px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px rgba(57, 255, 136, 0.06);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid var(--border);
+  padding: 10px;
+  text-align: left;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+}
+
+.badge.pending { color: var(--warning); }
+.badge.approved { color: var(--accent); }
+.badge.rejected { color: var(--danger); }
+
+.flash {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  background: #0f1a0f;
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+.input, .select, .textarea {
+  width: 100%;
+  padding: 8px 10px;
+  background: #0c130c;
+  border: 1px solid var(--border);
+  color: var(--fg);
+  border-radius: 6px;
+}
+
+.button {
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.button:hover {
+  background: rgba(57, 255, 136, 0.08);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.hero {
+  padding: 18px;
+  border: 1px dashed var(--border);
+  background: linear-gradient(180deg, #0e160e, #0b0f0b);
+}
+
+.small {
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .nav-links {
+    gap: 10px;
+  }
+}

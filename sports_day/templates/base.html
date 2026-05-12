@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{% block title %}Sports Day{% endblock %}</title>
+  {% block styles %}{% endblock %}
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="brand">SPORTS_DAY</div>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/sports">Sports</a>
+        {% if session.get('user_id') %}
+          <a href="/dashboard">Dashboard</a>
+          <a href="/my-registrations">My Registrations</a>
+          {% if session.get('user_role') == 'admin' %}
+            <a href="/admin/dashboard">Admin</a>
+          {% endif %}
+          <span class="muted">{{ session.get('user_name') }}</span>
+          <a href="/logout">Logout</a>
+        {% else %}
+          <a href="/login">Login</a>
+          <a href="/register">Register</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>Sports Day &copy; 2025</footer>
+</body>
+</html>
