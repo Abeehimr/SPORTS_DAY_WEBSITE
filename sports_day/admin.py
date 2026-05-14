@@ -1,5 +1,7 @@
 from datetime import datetime
-from flask import Blueprint, render_template, request, redirect, url_for, flash
+import csv
+import io
+from flask import Blueprint, render_template, request, redirect, url_for, flash, Response
 from .database import get_db
 from .decorators import admin_required
 
@@ -103,6 +105,66 @@ def registrations():
     db = get_db()
     status = request.args.get("payment_status", "").strip()
     sport_id = request.args.get("sport_id", "").strip()
+    page = request.args.get("page", "1").strip()
+    try:
+        page = int(page)
+    except ValueError:
+        page = 1
+    per_page = 1
+
+    select_query = [
+        "SELECT r.id, r.payment_status, r.payment_ref, r.registered_at,",
+        "u.name AS student_name, u.email, s.name AS sport_name, s.fee,",
+        "s.venue, s.event_date",
+    ]
+    from_query = [
+        "FROM registrations r",
+        "JOIN users u ON u.id = r.user_id",
+        "JOIN sports s ON s.id = r.sport_id",
+        "WHERE 1 = 1",
+    ]
+    params = []
+    if status:
+        from_query.append("AND r.payment_status = ?")
+        params.append(status)
+    if sport_id:
+        from_query.append("AND r.sport_id = ?")
+        params.append(sport_id)
+
+    count_query = ["SELECT COUNT(*)"] + from_query
+    total = db.execute(" ".join(count_query), params).fetchone()[0]
+    total_pages = max(1, (total + per_page - 1) // per_page)
+    if page < 1:
+        page = 1
+    if page > total_pages:
+        page = total_pages
+    offset = (page - 1) * per_page
+
+    list_query = select_query + from_query + [
+        "ORDER BY r.registered_at DESC",
+        "LIMIT ? OFFSET ?",
+    ]
+    list_params = params + [per_page, offset]
+
+    registrations = db.execute(" ".join(list_query), list_params).fetchall()
+    sports = db.execute("SELECT id, name FROM sports ORDER BY name").fetchall()
+    return render_template(
+        "admin/registrations.html",
+        registrations=registrations,
+        sports=sports,
+        selected_status=status,
+        selected_sport=sport_id,
+        page=page,
+        total_pages=total_pages,
+    )
+
+
+@admin_bp.route("/registrations/export")
+@admin_required
+def export_registrations_csv():
+    db = get_db()
+    status = request.args.get("payment_status", "").strip()
+    sport_id = request.args.get("sport_id", "").strip()
 
     query = [
         "SELECT r.id, r.payment_status, r.payment_ref, r.registered_at,",
@@ -122,15 +184,41 @@ def registrations():
         params.append(sport_id)
     query.append("ORDER BY r.registered_at DESC")
 
-    registrations = db.execute(" ".join(query), params).fetchall()
-    sports = db.execute("SELECT id, name FROM sports ORDER BY name").fetchall()
-    return render_template(
-        "admin/registrations.html",
-        registrations=registrations,
-        sports=sports,
-        selected_status=status,
-        selected_sport=sport_id,
+    rows = db.execute(" ".join(query), params).fetchall()
+
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow(
+        [
+            "Student Name",
+            "Email",
+            "Sport",
+            "Fee",
+            "Venue",
+            "Event Date",
+            "Transaction ID",
+            "Status",
+            "Registered At",
+        ]
     )
+    for row in rows:
+        writer.writerow(
+            [
+                row["student_name"],
+                row["email"],
+                row["sport_name"],
+                row["fee"],
+                row["venue"],
+                row["event_date"],
+                row["payment_ref"] or "",
+                row["payment_status"],
+                row["registered_at"],
+            ]
+        )
+
+    response = Response(output.getvalue(), mimetype="text/csv")
+    response.headers["Content-Disposition"] = "attachment; filename=registrations.csv"
+    return response
 
 
 @admin_bp.route("/payment/<int:registration_id>", methods=["POST"])

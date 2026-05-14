@@ -22,6 +22,7 @@
       </select>
     </label>
     <button class="button" type="submit">Filter</button>
+    <a class="button" href="{{ url_for('admin.export_registrations_csv', payment_status=selected_status, sport_id=selected_sport) }}">Export CSV</a>
   </form>
 
   <table class="table">
@@ -66,4 +67,16 @@
       {% endfor %}
     </tbody>
   </table>
+
+  {% if total_pages > 1 %}
+    <div class="pagination">
+      {% if page > 1 %}
+        <a href="{{ url_for('admin.registrations', payment_status=selected_status, sport_id=selected_sport, page=page-1) }}">Prev</a>
+      {% endif %}
+      <span class="current">Page {{ page }} of {{ total_pages }}</span>
+      {% if page < total_pages %}
+        <a href="{{ url_for('admin.registrations', payment_status=selected_status, sport_id=selected_sport, page=page+1) }}">Next</a>
+      {% endif %}
+    </div>
+  {% endif %}
 {% endblock %}

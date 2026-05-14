@@ -40,8 +40,15 @@ def dashboard():
 def sports_list():
     db = get_db()
     user_id = session["user_id"]
+    query_text = request.args.get("q", "").strip()
+    params = [user_id]
+    filters = ""
+    if query_text:
+        filters = "AND (s.name LIKE ? OR s.venue LIKE ?)"
+        like_value = f"%{query_text}%"
+        params.extend([like_value, like_value])
     sports = db.execute(
-        """
+        f"""
         SELECT s.*, 
                (s.max_players - COUNT(r.id)) AS slots_left,
                EXISTS(
@@ -51,12 +58,13 @@ def sports_list():
         FROM sports s
         LEFT JOIN registrations r ON r.sport_id = s.id
         WHERE s.is_active = 1
+        {filters}
         GROUP BY s.id
         ORDER BY s.name
         """,
-        (user_id,),
+        params,
     ).fetchall()
-    return render_template("student/sports_list.html", sports=sports)
+    return render_template("student/sports_list.html", sports=sports, query_text=query_text)
 
 
 @student_bp.route("/sports/<int:sport_id>", methods=["GET", "POST"])
@@ -114,7 +122,8 @@ def payment(registration_id):
     user_id = session["user_id"]
     registration = db.execute(
         """
-        SELECT r.id, r.payment_status, r.payment_ref, s.name AS sport_name, s.fee
+        SELECT r.id, r.payment_status, r.payment_ref, s.id AS sport_id,
+               s.name AS sport_name, s.fee
         FROM registrations r
         JOIN sports s ON s.id = r.sport_id
         WHERE r.id = ? AND r.user_id = ?
@@ -124,6 +133,16 @@ def payment(registration_id):
     if not registration:
         flash("Registration not found.", "danger")
         return redirect(url_for("student.dashboard"))
+
+    accounts = db.execute(
+        """
+        SELECT account_name, account_number
+        FROM sports_qr_accounts
+        WHERE sport_id = ? AND is_active = 1
+        ORDER BY id
+        """,
+        (registration["sport_id"],),
+    ).fetchall()
 
     if request.method == "POST":
         payment_ref = request.form.get("payment_ref", "").strip()
@@ -139,7 +158,11 @@ def payment(registration_id):
         flash("Payment reference submitted. Awaiting admin approval.", "success")
         return redirect(url_for("student.dashboard"))
 
-    return render_template("student/payment.html", registration=registration)
+    return render_template(
+        "student/payment.html",
+        registration=registration,
+        accounts=accounts,
+    )
 
 
 @student_bp.route("/my-registrations")

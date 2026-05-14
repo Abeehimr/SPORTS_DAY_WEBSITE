@@ -118,6 +118,10 @@ a:hover {
   gap: 12px;
 }
 
+.search-bar {
+  margin-bottom: 16px;
+}
+
 .input, .select, .textarea {
   width: 100%;
   padding: 8px 10px;
@@ -163,8 +167,35 @@ form[style*="display:inline"] + form[style*="display:inline"] {
   font-size: 12px;
 }
 
+.list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.pagination a,
+.pagination span {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.pagination .current {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 @media (max-width: 720px) {
   .nav-links {
     gap: 10px;
+  }
+  .table {
+    font-size: 12px;
   }
 }

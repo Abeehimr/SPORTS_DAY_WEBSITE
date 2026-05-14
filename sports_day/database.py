@@ -49,10 +49,21 @@ def init_db():
         FOREIGN KEY (sport_id) REFERENCES sports (id),
         UNIQUE(user_id, sport_id)
     );
+    CREATE TABLE IF NOT EXISTS sports_qr_accounts (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        sport_id INTEGER NOT NULL,
+        account_name TEXT NOT NULL,
+        account_number TEXT NOT NULL,
+        is_active BOOLEAN NOT NULL DEFAULT 1,
+        created_at TEXT NOT NULL,
+        FOREIGN KEY (sport_id) REFERENCES sports (id),
+        UNIQUE(sport_id, account_number)
+    );
     ''')
     db.commit()
     seed_sports()
     seed_admin()
+    seed_qr_accounts()
 
 def close_db(e=None):
     db = g.pop('db', None)
@@ -187,3 +198,35 @@ def seed_admin():
     VALUES (?, ?, ?, ?, ?, ?)
     ''', admin)
     db.commit()
+
+
+def seed_qr_accounts():
+    db = get_db()
+    now = datetime.utcnow().isoformat(timespec='seconds') + 'Z'
+    sports_map = {
+        row["name"]: row["id"]
+        for row in db.execute("SELECT id, name FROM sports").fetchall()
+    }
+    accounts = [
+        ("Cricket", "Sports Day", "0300-0000000"),
+        ("Cricket", "Cricket Sponsor", "0300-0000001"),
+        ("Badminton (Singles)", "Sports Day", "0300-0000002"),
+        ("Table Tennis (Singles)", "Sports Day", "0300-0000003"),
+        ("Basketball (5v5)", "Sports Day", "0300-0000004"),
+        ("Volleyball (6v6)", "Sports Day", "0300-0000005"),
+    ]
+    rows = []
+    for sport_name, account_name, account_number in accounts:
+        sport_id = sports_map.get(sport_name)
+        if sport_id:
+            rows.append((sport_id, account_name, account_number, 1, now))
+    if rows:
+        db.executemany(
+            """
+            INSERT OR IGNORE INTO sports_qr_accounts
+                (sport_id, account_name, account_number, is_active, created_at)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            rows,
+        )
+        db.commit()

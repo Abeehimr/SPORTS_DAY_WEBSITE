@@ -252,11 +252,11 @@
 ---
 
 ## 5) Optional Bonus Checklist
-- [ ] Search bar on sports list (name/venue)
-- [ ] Pagination on admin registrations
-- [ ] Export registrations CSV
+- [x] Search bar on sports list (name/venue)
+- [x] Pagination on admin registrations
+- [x] Export registrations CSV
 - [ ] Bootstrap responsive UI
-- [ ] Multiple QR accounts per sport (advanced)
+- [x] Multiple QR accounts per sport (advanced)
 
 ---
 

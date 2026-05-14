@@ -4,6 +4,12 @@
 
 {% block content %}
   <h2>Available Sports</h2>
+  <form class="form search-bar" method="get">
+    <label>Search by name or venue
+      <input class="input" type="text" name="q" value="{{ query_text }}" placeholder="e.g., Cricket or Main Ground">
+    </label>
+    <button class="button" type="submit">Search</button>
+  </form>
   <div class="grid">
     {% for sport in sports %}
       <div class="card">
