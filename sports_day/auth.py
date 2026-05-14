@@ -13,6 +13,10 @@ PHONE_RE = re.compile(r"^[0-9+\-\s]{7,20}$")
 
 @auth_bp.route("/register", methods=["GET", "POST"])
 def register():
+    if session.get("user_id"):
+        if session.get("user_role") == "admin":
+            return redirect(url_for("admin.dashboard"))
+        return redirect(url_for("student.dashboard"))
     if request.method == "POST":
         name = request.form.get("name", "").strip()
         email = request.form.get("email", "").strip().lower()
@@ -56,6 +60,10 @@ def register():
 
 @auth_bp.route("/login", methods=["GET", "POST"])
 def login():
+    if session.get("user_id"):
+        if session.get("user_role") == "admin":
+            return redirect(url_for("admin.dashboard"))
+        return redirect(url_for("student.dashboard"))
     if request.method == "POST":
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")

@@ -6,8 +6,9 @@
   <h2>Payment</h2>
   <div class="card">
     <p>Sport: {{ registration.sport_name }}</p>
-    <p>Fee: {{ registration.fee }}</p>
+    <p>Fee (PKR): {{ registration.fee }}</p>
     <img src="{{ url_for('static', filename='images/jazzcash_qr.png') }}" alt="JazzCash QR" width="220">
+    <p class="small muted">JazzCash Account: 0300-0000000 (Sports Day)</p>
     <form class="form" method="post">
       <label>Transaction ID
         <input class="input" type="text" name="payment_ref" required>

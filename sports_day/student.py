@@ -1,13 +1,13 @@
 from datetime import datetime
 from flask import Blueprint, render_template, request, redirect, url_for, session, flash
 from .database import get_db
-from .decorators import login_required
+from .decorators import student_required
 
 student_bp = Blueprint("student", __name__)
 
 
 @student_bp.route("/dashboard")
-@login_required
+@student_required
 def dashboard():
     db = get_db()
     user_id = session["user_id"]
@@ -36,7 +36,7 @@ def dashboard():
 
 
 @student_bp.route("/sports")
-@login_required
+@student_required
 def sports_list():
     db = get_db()
     user_id = session["user_id"]
@@ -60,7 +60,7 @@ def sports_list():
 
 
 @student_bp.route("/sports/<int:sport_id>", methods=["GET", "POST"])
-@login_required
+@student_required
 def sport_detail(sport_id):
     db = get_db()
     user_id = session["user_id"]
@@ -108,7 +108,7 @@ def sport_detail(sport_id):
 
 
 @student_bp.route("/pay/<int:registration_id>", methods=["GET", "POST"])
-@login_required
+@student_required
 def payment(registration_id):
     db = get_db()
     user_id = session["user_id"]
@@ -136,20 +136,21 @@ def payment(registration_id):
             (payment_ref, registration_id),
         )
         db.commit()
-        flash("Payment submitted. Awaiting approval.", "success")
+        flash("Payment reference submitted. Awaiting admin approval.", "success")
         return redirect(url_for("student.dashboard"))
 
     return render_template("student/payment.html", registration=registration)
 
 
 @student_bp.route("/my-registrations")
-@login_required
+@student_required
 def my_registrations():
     db = get_db()
     user_id = session["user_id"]
     registrations = db.execute(
         """
-        SELECT r.id, r.payment_status, s.name AS sport_name, s.fee
+        SELECT r.id, r.payment_status, r.payment_ref, s.name AS sport_name, s.fee,
+               s.venue, s.event_date
         FROM registrations r
         JOIN sports s ON s.id = r.sport_id
         WHERE r.user_id = ?
@@ -161,7 +162,7 @@ def my_registrations():
 
 
 @student_bp.route("/cancel/<int:registration_id>", methods=["POST"])
-@login_required
+@student_required
 def cancel_registration(registration_id):
     db = get_db()
     user_id = session["user_id"]

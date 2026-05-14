@@ -4,6 +4,7 @@
 
 {% block content %}
   <h2>Student Dashboard</h2>
+  <p class="muted">Welcome, {{ session.get('user_name') }}</p>
   <div class="grid">
     <div class="card">
       <div class="small muted">Registered Sports</div>

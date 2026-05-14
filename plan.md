@@ -130,42 +130,42 @@
   - [x] `get_db()` returning sqlite connection + `row_factory`
   - [x] `close_db()` via `teardown_appcontext`
   - [x] `init_db()` creating all tables with constraints + foreign keys
-  - [ ] Seed at least **5 sports**
-  - [ ] Seed **1 admin user** (hashed password)
+   - [x] Seed at least **5 sports**
+   - [x] Seed **1 admin user** (hashed password)
 
 ### Phase B — Auth (Sessions, Hashing, Validation)
-- [ ] `/register` GET + POST
-  - [ ] Validate: empty fields, email format, phone format, passwords match
-  - [ ] Hash password using `generate_password_hash`
-  - [ ] Unique email check (handle gracefully + flash)
-- [ ] `/login` GET + POST
-  - [ ] Verify using `check_password_hash`
-  - [ ] Set session variables (id, name, role)
-  - [ ] Redirect based on role
-- [ ] `/logout`
-  - [ ] `session.clear()`
-  - [ ] Flash + redirect
+- [x] `/register` GET + POST
+   - [x] Validate: empty fields, email format, phone format, passwords match
+   - [x] Hash password using `generate_password_hash`
+   - [x] Unique email check (handle gracefully + flash)
+- [x] `/login` GET + POST
+   - [x] Verify using `check_password_hash`
+   - [x] Set session variables (id, name, role)
+   - [x] Redirect based on role
+- [x] `/logout`
+   - [x] `session.clear()`
+   - [x] Flash + redirect
 
 ### Phase C — Student Features
-- [ ] `/` home shows active sports
-- [ ] Decorator: `login_required` (checks `session['user_id']`)
-- [ ] `/dashboard` summary + registered sports list
-- [ ] `/sports` list all active sports + remaining slots
-- [ ] `/sports/<sport_id>` GET details + POST register
-  - [ ] Prevent duplicates (code + DB UNIQUE)
-- [ ] `/pay/<registration_id>` GET + POST save txn id
-- [ ] `/my-registrations` table + status colors + cancel button
-- [ ] `/cancel/<registration_id>` POST ownership + pending-only delete
+- [x] `/` home shows active sports
+- [x] Decorator: `login_required` (checks `session['user_id']`)
+- [x] `/dashboard` summary + registered sports list
+- [x] `/sports` list all active sports + remaining slots
+- [x] `/sports/<sport_id>` GET details + POST register
+   - [x] Prevent duplicates (code + DB UNIQUE)
+- [x] `/pay/<registration_id>` GET + POST save txn id
+- [x] `/my-registrations` table + status colors + cancel button
+- [x] `/cancel/<registration_id>` POST ownership + pending-only delete
 
 ### Phase D — Admin Features
-- [ ] Decorator: `admin_required` (checks `session['user_role'] == 'admin'`)
-- [ ] `/admin/dashboard` stats + last 10 registrations
-- [ ] `/admin/sports` list + actions
-- [ ] `/admin/sports/add` add form + validation + insert
-- [ ] `/admin/sports/edit/<sport_id>` edit form + update
-- [ ] `/admin/sports/delete/<sport_id>` POST + block if registrations exist
-- [ ] `/admin/registrations` list + filters
-- [ ] `/admin/payment/<registration_id>` POST approve/reject
+- [x] Decorator: `admin_required` (checks `session['user_role'] == 'admin'`)
+- [x] `/admin/dashboard` stats + last 10 registrations
+- [x] `/admin/sports` list + actions
+- [x] `/admin/sports/add` add form + validation + insert
+- [x] `/admin/sports/edit/<sport_id>` edit form + update
+- [x] `/admin/sports/delete/<sport_id>` POST + block if registrations exist
+- [x] `/admin/registrations` list + filters
+- [x] `/admin/payment/<registration_id>` POST approve/reject
 
 ### Phase E — Templates, UI, Static
 - [x] `templates/base.html`
@@ -175,79 +175,79 @@
    - [x] `{% block content %}` in main
 - [x] All pages extend base.html
 - [x] Add `static/css/style.css`
-- [ ] Add `static/images/jazzcash_qr.png` (must exist)
+- [x] Add `static/images/jazzcash_qr.png` (must exist)
 
 ### Phase F — Final Checks (Marks Protection)
-- [ ] No plaintext passwords stored
-- [ ] All protected routes enforce session checks
-- [ ] All delete/status updates are POST only
-- [ ] DB UNIQUE constraint exists on `(user_id, sport_id)`
-- [ ] Prevent deleting sports with registrations
-- [ ] Database closes cleanly (teardown)
-- [ ] Seed data present (>= 5 sports)
-- [ ] Admin credentials in README work
-- [ ] App runs from `python app.py` with DB auto-created
+- [x] No plaintext passwords stored
+- [x] All protected routes enforce session checks
+- [x] All delete/status updates are POST only
+- [x] DB UNIQUE constraint exists on `(user_id, sport_id)`
+- [x] Prevent deleting sports with registrations
+- [x] Database closes cleanly (teardown)
+- [x] Seed data present (>= 5 sports)
+- [x] Admin credentials in README work
+- [x] App runs from `python app.py` with DB auto-created
 
 ---
 
 ## 3) Route Checklist (Quick Reference)
 
 ### Public / Auth
-- [ ] `GET /` (home)
-- [ ] `GET/POST /register`
-- [ ] `GET/POST /login`
-- [ ] `GET /logout`
+- [x] `GET /` (home)
+- [x] `GET/POST /register`
+- [x] `GET/POST /login`
+- [x] `GET /logout`
 
 ### Student (Protected)
-- [ ] `GET /dashboard`
-- [ ] `GET /sports`
-- [ ] `GET/POST /sports/<int:sport_id>`
-- [ ] `GET/POST /pay/<int:registration_id>`
-- [ ] `GET /my-registrations`
-- [ ] `POST /cancel/<int:registration_id>`
+- [x] `GET /dashboard`
+- [x] `GET /sports`
+- [x] `GET/POST /sports/<int:sport_id>`
+- [x] `GET/POST /pay/<int:registration_id>`
+- [x] `GET /my-registrations`
+- [x] `POST /cancel/<int:registration_id>`
 
 ### Admin (Admin-Protected)
-- [ ] `GET /admin/dashboard`
-- [ ] `GET /admin/sports`
-- [ ] `GET/POST /admin/sports/add`
-- [ ] `GET/POST /admin/sports/edit/<int:sport_id>`
-- [ ] `POST /admin/sports/delete/<int:sport_id>`
-- [ ] `GET /admin/registrations` (+ filters)
-- [ ] `POST /admin/payment/<int:registration_id>`
+- [x] `GET /admin/dashboard`
+- [x] `GET /admin/sports`
+- [x] `GET/POST /admin/sports/add`
+- [x] `GET/POST /admin/sports/edit/<int:sport_id>`
+- [x] `POST /admin/sports/delete/<int:sport_id>`
+- [x] `GET /admin/registrations` (+ filters)
+- [x] `POST /admin/payment/<int:registration_id>`
 
 ---
 
 ## 4) Database Checklist (Schema Requirements)
 
 ### users
-- [ ] `id` INTEGER PK AUTOINCREMENT
-- [ ] `name` TEXT NOT NULL
-- [ ] `email` TEXT NOT NULL UNIQUE
-- [ ] `phone` TEXT NOT NULL
-- [ ] `password` TEXT NOT NULL (hashed)
-- [ ] `role` TEXT DEFAULT 'student' (student/admin)
-- [ ] `created_at` TEXT NOT NULL (ISO datetime string)
+- [x] `id` INTEGER PK AUTOINCREMENT
+- [x] `name` TEXT NOT NULL
+- [x] `email` TEXT NOT NULL UNIQUE
+- [x] `phone` TEXT NOT NULL
+- [x] `password` TEXT NOT NULL (hashed)
+- [x] `role` TEXT DEFAULT 'student' (student/admin)
+- [x] `created_at` TEXT NOT NULL (ISO datetime string)
 
 ### sports
-- [ ] `id` INTEGER PK AUTOINCREMENT
-- [ ] `name` TEXT NOT NULL UNIQUE
-- [ ] `description` TEXT
-- [ ] `rules` TEXT
-- [ ] `fee` REAL NOT NULL DEFAULT 0
-- [ ] `max_players` INTEGER DEFAULT 20
-- [ ] `venue` TEXT
-- [ ] `event_date` TEXT
-- [ ] `is_active` INTEGER DEFAULT 1
-- [ ] `created_at` TEXT NOT NULL
+- [x] `id` INTEGER PK AUTOINCREMENT
+- [x] `name` TEXT NOT NULL UNIQUE
+- [x] `description` TEXT
+- [x] `rules` TEXT
+- [x] `fee` REAL NOT NULL DEFAULT 0
+- [x] `max_players` INTEGER DEFAULT 20
+- [x] `venue` TEXT
+- [x] `event_date` TEXT
+- [x] `is_active` INTEGER DEFAULT 1
+- [x] `created_at` TEXT NOT NULL
 
 ### registrations
-- [ ] `id` INTEGER PK AUTOINCREMENT
-- [ ] `user_id` INTEGER FK → users(id)
-- [ ] `sport_id` INTEGER FK → sports(id)
-- [ ] `payment_ref` TEXT
-- [ ] `payment_status` TEXT DEFAULT 'pending'
-- [ ] `registered_at` TEXT NOT NULL
-- [ ] UNIQUE(user_id, sport_id)
+- [x] `id` INTEGER PK AUTOINCREMENT
+- [x] `user_id` INTEGER FK → users(id)
+- [x] `sport_id` INTEGER FK → sports(id)
+- [x] `payment_ref` TEXT
+- [x] `payment_status` TEXT DEFAULT 'pending'
+- [x] `registered_at` TEXT NOT NULL
+- [x] UNIQUE(user_id, sport_id)
 
 ---
 
@@ -261,11 +261,11 @@
 ---
 
 ## 6) “Done” Definition (Before ZIP Submission)
-- [ ] App runs with `python app.py`
-- [ ] DB auto-creates on first run and seeds data
-- [ ] Student can: register → login → register sport → pay → see registrations → cancel pending
-- [ ] Admin can: login → manage sports CRUD → view registrations → approve/reject payments
-- [ ] All templates extend base.html and flash messages show properly
-- [ ] `static/images/jazzcash_qr.png` exists and loads on payment page
+- [x] App runs with `python app.py`
+- [x] DB auto-creates on first run and seeds data
+- [x] Student can: register → login → register sport → pay → see registrations → cancel pending
+- [x] Admin can: login → manage sports CRUD → view registrations → approve/reject payments
+- [x] All templates extend base.html and flash messages show properly
+- [x] `static/images/jazzcash_qr.png` exists and loads on payment page
 - [ ] README contains your name, roll no, steps, and admin creds
 - [ ] ZIP excludes `venv/` and `__pycache__/`

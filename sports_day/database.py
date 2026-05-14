@@ -2,7 +2,9 @@ from flask import g
 import sqlite3
 from datetime import datetime
 from werkzeug.security import generate_password_hash
-
+import os
+import dotenv
+dotenv.load_dotenv()  # Load environment variables from .env file  
 
 # ---- Database connection ----
 def get_db():
@@ -174,9 +176,9 @@ def seed_admin():
     now = datetime.utcnow().isoformat(timespec='seconds') + 'Z'
     admin = (
         "Admin User",
-        "admin@sports.com",
+        os.environ.get("ADMIN_EMAIL"),
         "0300-0000000",
-        generate_password_hash("admin123"),
+        generate_password_hash(os.environ.get("ADMIN_PASSWORD")),
         "admin",
         now,
     )

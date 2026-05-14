@@ -72,7 +72,7 @@ def delete_sport(sport_id):
         "SELECT 1 FROM registrations WHERE sport_id = ? LIMIT 1", (sport_id,)
     ).fetchone()
     if has_regs:
-        flash("Cannot delete sport with registrations.", "warning")
+        flash("Cannot delete sport with active registrations.", "warning")
         return redirect(url_for("admin.sports_list"))
 
     db.execute("DELETE FROM sports WHERE id = ?", (sport_id,))
@@ -105,8 +105,9 @@ def registrations():
     sport_id = request.args.get("sport_id", "").strip()
 
     query = [
-        "SELECT r.id, r.payment_status, r.payment_ref, u.name AS student_name,",
-        "u.email, s.name AS sport_name, s.fee",
+        "SELECT r.id, r.payment_status, r.payment_ref, r.registered_at,",
+        "u.name AS student_name, u.email, s.name AS sport_name, s.fee,",
+        "s.venue, s.event_date",
         "FROM registrations r",
         "JOIN users u ON u.id = r.user_id",
         "JOIN sports s ON s.id = r.sport_id",

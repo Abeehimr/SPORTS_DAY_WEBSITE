@@ -9,6 +9,9 @@
       <tr>
         <th>Sport</th>
         <th>Fee</th>
+        <th>Venue</th>
+        <th>Event Date</th>
+        <th>Transaction ID</th>
         <th>Status</th>
         <th>Action</th>
       </tr>
@@ -18,6 +21,9 @@
         <tr>
           <td>{{ reg.sport_name }}</td>
           <td>{{ reg.fee }}</td>
+          <td>{{ reg.venue }}</td>
+          <td>{{ reg.event_date }}</td>
+          <td>{{ reg.payment_ref or '-' }}</td>
           <td><span class="badge {{ reg.payment_status }}">{{ reg.payment_status }}</span></td>
           <td>
             {% if reg.payment_status == 'pending' %}

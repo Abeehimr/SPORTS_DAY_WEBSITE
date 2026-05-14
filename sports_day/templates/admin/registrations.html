@@ -33,6 +33,7 @@
         <th>Fee</th>
         <th>Txn ID</th>
         <th>Status</th>
+        <th>Date</th>
         <th>Action</th>
       </tr>
     </thead>
@@ -41,10 +42,14 @@
         <tr>
           <td>{{ reg.student_name }}</td>
           <td>{{ reg.email }}</td>
-          <td>{{ reg.sport_name }}</td>
+          <td>
+            <div>{{ reg.sport_name }}</div>
+            <div class="small muted">{{ reg.venue or '-' }} | {{ reg.event_date or '-' }}</div>
+          </td>
           <td>{{ reg.fee }}</td>
           <td>{{ reg.payment_ref or '-' }}</td>
           <td><span class="badge {{ reg.payment_status }}">{{ reg.payment_status }}</span></td>
+          <td>{{ reg.registered_at }}</td>
           <td>
             <form method="post" action="{{ url_for('admin.update_payment', registration_id=reg.id) }}" style="display:inline;">
               <input type="hidden" name="status" value="approved">
@@ -57,7 +62,7 @@
           </td>
         </tr>
       {% else %}
-        <tr><td colspan="7" class="muted">No registrations found.</td></tr>
+        <tr><td colspan="8" class="muted">No registrations found.</td></tr>
       {% endfor %}
     </tbody>
   </table>

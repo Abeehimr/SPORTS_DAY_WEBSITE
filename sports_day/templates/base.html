@@ -12,12 +12,15 @@
       <div class="brand">SPORTS_DAY</div>
       <div class="nav-links">
         <a href="{{ url_for('main.index') }}">Home</a>
-        <a href="{{ url_for('student.sports_list') }}">Sports</a>
         {% if session.get('user_id') %}
-          <a href="{{ url_for('student.dashboard') }}">Dashboard</a>
-          <a href="{{ url_for('student.my_registrations') }}">My Registrations</a>
           {% if session.get('user_role') == 'admin' %}
-            <a href="{{ url_for('admin.dashboard') }}">Admin</a>
+            <a href="{{ url_for('admin.dashboard') }}">Admin Dashboard</a>
+            <a href="{{ url_for('admin.sports_list') }}">Manage Sports</a>
+            <a href="{{ url_for('admin.registrations') }}">Registrations</a>
+          {% else %}
+            <a href="{{ url_for('student.sports_list') }}">Sports</a>
+            <a href="{{ url_for('student.dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('student.my_registrations') }}">My Registrations</a>
           {% endif %}
           <span class="muted">{{ session.get('user_name') }}</span>
           <a href="{{ url_for('auth.logout') }}">Logout</a>

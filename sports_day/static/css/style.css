@@ -141,6 +141,14 @@ a:hover {
   background: rgba(57, 255, 136, 0.08);
 }
 
+.button + .button {
+  margin-left: 8px;
+}
+
+form[style*="display:inline"] + form[style*="display:inline"] {
+  margin-left: 6px;
+}
+
 .muted {
   color: var(--muted);
 }
