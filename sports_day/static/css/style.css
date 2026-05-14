@@ -108,6 +108,11 @@ a:hover {
   background: #0f1a0f;
 }
 
+.flash-success { color: var(--accent); }
+.flash-warning { color: var(--warning); }
+.flash-danger { color: var(--danger); }
+.flash-info { color: var(--muted); }
+
 .form {
   display: grid;
   gap: 12px;

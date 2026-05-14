@@ -1,8 +1,4 @@
-# Sports Day Registration System — Plan & Checklist (Flask + SQLite)
-
-**Date:** 2026-05-12  
-**Goal:** Build a two-role (Student/Admin) Flask web app with session-based authentication, SQLite CRUD, Jinja2 templates, and JazzCash QR payment simulation.
-
+# Sports Day Registration System — Plan & Checklist
 ---
 
 ## 1) Overall Flow (User Journeys)
@@ -130,10 +126,10 @@
 - [x] Create folder structure exactly as required
 - [x] Add `requirements.txt`
 - [x] Add `README.md` (run steps + admin creds)
-- [ ] Create `database.py` with:
-  - [ ] `get_db()` returning sqlite connection + `row_factory`
-  - [ ] `close_db()` via `teardown_appcontext`
-  - [ ] `init_db()` creating all tables with constraints + foreign keys
+- [x] Create `database.py` with:
+  - [x] `get_db()` returning sqlite connection + `row_factory`
+  - [x] `close_db()` via `teardown_appcontext`
+  - [x] `init_db()` creating all tables with constraints + foreign keys
   - [ ] Seed at least **5 sports**
   - [ ] Seed **1 admin user** (hashed password)
 

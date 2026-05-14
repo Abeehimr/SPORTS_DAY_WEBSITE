@@ -2,10 +2,6 @@
 
 {% block title %}Sports | Sports Day{% endblock %}
 
-{% block styles %}
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-{% endblock %}
-
 {% block content %}
   <h2>Available Sports</h2>
   <div class="grid">
@@ -18,7 +14,7 @@
         {% if sport.is_registered %}
           <span class="badge">Already Registered</span>
         {% else %}
-          <a class="button" href="/sports/{{ sport.id }}">Register</a>
+          <a class="button" href="{{ url_for('student.sport_detail', sport_id=sport.id) }}">Register</a>
         {% endif %}
       </div>
     {% else %}

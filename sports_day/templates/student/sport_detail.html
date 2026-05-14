@@ -2,10 +2,6 @@
 
 {% block title %}{{ sport.name }} | Sports Day{% endblock %}
 
-{% block styles %}
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-{% endblock %}
-
 {% block content %}
   <h2>{{ sport.name }}</h2>
   <div class="card">

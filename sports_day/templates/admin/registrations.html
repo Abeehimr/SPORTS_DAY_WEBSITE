@@ -2,26 +2,22 @@
 
 {% block title %}Registrations | Sports Day{% endblock %}
 
-{% block styles %}
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-{% endblock %}
-
 {% block content %}
   <h2>Registrations</h2>
   <form class="form" method="get">
     <label>Status
       <select class="select" name="payment_status">
         <option value="">All</option>
-        <option value="pending">Pending</option>
-        <option value="approved">Approved</option>
-        <option value="rejected">Rejected</option>
+        <option value="pending" {% if selected_status == 'pending' %}selected{% endif %}>Pending</option>
+        <option value="approved" {% if selected_status == 'approved' %}selected{% endif %}>Approved</option>
+        <option value="rejected" {% if selected_status == 'rejected' %}selected{% endif %}>Rejected</option>
       </select>
     </label>
     <label>Sport
       <select class="select" name="sport_id">
         <option value="">All</option>
         {% for sport in sports %}
-          <option value="{{ sport.id }}">{{ sport.name }}</option>
+          <option value="{{ sport.id }}" {% if selected_sport == sport.id|string %}selected{% endif %}>{{ sport.name }}</option>
         {% endfor %}
       </select>
     </label>
@@ -50,11 +46,11 @@
           <td>{{ reg.payment_ref or '-' }}</td>
           <td><span class="badge {{ reg.payment_status }}">{{ reg.payment_status }}</span></td>
           <td>
-            <form method="post" action="/admin/payment/{{ reg.id }}" style="display:inline;">
+            <form method="post" action="{{ url_for('admin.update_payment', registration_id=reg.id) }}" style="display:inline;">
               <input type="hidden" name="status" value="approved">
               <button class="button" type="submit">Approve</button>
             </form>
-            <form method="post" action="/admin/payment/{{ reg.id }}" style="display:inline;">
+            <form method="post" action="{{ url_for('admin.update_payment', registration_id=reg.id) }}" style="display:inline;">
               <input type="hidden" name="status" value="rejected">
               <button class="button" type="submit">Reject</button>
             </form>

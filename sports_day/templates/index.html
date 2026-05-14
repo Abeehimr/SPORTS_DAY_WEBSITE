@@ -2,10 +2,6 @@
 
 {% block title %}Home | Sports Day{% endblock %}
 
-{% block styles %}
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-{% endblock %}
-
 {% block content %}
   <section class="hero card">
     <h1>Sports Day Registration</h1>
@@ -19,7 +15,7 @@
         <h3>{{ sport.name }}</h3>
         <p class="muted">{{ sport.venue }} | {{ sport.event_date }}</p>
         <p>Fee: {{ sport.fee }}</p>
-        <a class="button" href="/sports/{{ sport.id }}">View</a>
+        <a class="button" href="{{ url_for('student.sport_detail', sport_id=sport.id) }}">View</a>
       </div>
     {% else %}
       <div class="card">No active sports available.</div>

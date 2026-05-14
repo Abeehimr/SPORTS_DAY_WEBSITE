@@ -1,51 +1,27 @@
-# app.py
-from flask import Flask, render_template, request, redirect, url_for, session, flash
-import sqlite3
-from werkzeug.security import generate_password_hash, check_password_hash
+import os
+from flask import Flask
+from .database import init_db, close_db
+from .routes_main import main_bp
+from .auth import auth_bp
+from .student import student_bp
+from .admin import admin_bp
 
 
-app = Flask(__name__)
-app.secret_key = 'your-super-secret-key-change-this'
-# ---- Database connection ----
-def get_db():
-    db = sqlite3.connect('sports_day.db')
-    db.row_factory = sqlite3.Row
-    return db
+def create_app():
+    app = Flask(__name__)
+    app.secret_key = os.environ.get('SESSION_SECRET_KEY', 'dev_key')
 
-# ---- Initialize DB ----
-def init_db():
-    db = get_db()
-    db.executescript('''
-    CREATE TABLE IF NOT EXISTS users ( ... );
-    CREATE TABLE IF NOT EXISTS sports ( ... );
-    CREATE TABLE IF NOT EXISTS registrations ( ... );
-    ''')
-    db.commit()
+    app.register_blueprint(main_bp)
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(student_bp)
+    app.register_blueprint(admin_bp, url_prefix='/admin')
 
-# ---- Home Route ----
-@app.route('/')
-def index():
-    db = get_db()
-    sports = db.execute('SELECT * FROM sports WHERE is_active = 1').fetchall()
-    return render_template('index.html', sports=sports)
+    app.teardown_appcontext(close_db)
+    with app.app_context():
+        init_db()
 
+    return app
 
-# ---- Login Route ----
-@app.route('/login', methods=['GET', 'POST'])
-def login():
-    if request.method == 'POST':
-        email = request.form['email']
-        password = request.form['password']
-        db = get_db()
-        user = db.execute('SELECT * FROM users WHERE email = ?',(email,)).fetchone()
-        if user and check_password_hash(user['password'], password):
-            session['user_id'] = user['id']
-            session['user_name'] = user['name']
-            session['user_role'] = user['role']
-            return redirect(url_for('dashboard'))
-        flash('Invalid credentials', 'danger')
-    return render_template('auth/login.html')
 
 if __name__ == '__main__':
-    init_db()
-    app.run(debug=True)
+    create_app().run(debug=True)

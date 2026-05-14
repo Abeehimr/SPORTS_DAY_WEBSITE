@@ -13,5 +13,5 @@
   - `static/images/jazzcash_qr.png`
 
 ## Admin Login
-- Email: set in your seed data
-- Password: set in your seed data
+- Email: admin@sports.com
+- Password: admin123

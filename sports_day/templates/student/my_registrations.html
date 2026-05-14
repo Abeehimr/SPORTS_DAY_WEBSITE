@@ -2,10 +2,6 @@
 
 {% block title %}My Registrations | Sports Day{% endblock %}
 
-{% block styles %}
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-{% endblock %}
-
 {% block content %}
   <h2>My Registrations</h2>
   <table class="table">
@@ -25,7 +21,7 @@
           <td><span class="badge {{ reg.payment_status }}">{{ reg.payment_status }}</span></td>
           <td>
             {% if reg.payment_status == 'pending' %}
-              <form method="post" action="/cancel/{{ reg.id }}">
+              <form method="post" action="{{ url_for('student.cancel_registration', registration_id=reg.id) }}">
                 <button class="button" type="submit">Cancel</button>
               </form>
             {% else %}
